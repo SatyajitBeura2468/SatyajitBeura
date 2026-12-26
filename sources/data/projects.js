@@ -1,162 +1,139 @@
 export default [
     {
-        title: 'Three.js Journey',
-        titleSmall: [ 'Three.js', 'Journey' ],
-        url: 'https://threejs-journey.com',
+        title: 'Udyog Setu',
+        titleSmall: ['Udyog', 'Setu'],
+        url: 'https://satyajitbeura2468.github.io/',
         attributes:
         {
-            role: [ 'developer', 'formater' ],
-            with: [ 'Hervé Studio', 'Bonhomme Paris' ]
-        },
-        distinctions: [ 'fwa' ], // 'awwwards', 'fwa', 'cssda'
-        images:
-        [
-            'threejs-journey-1.ktx',
-            'threejs-journey-2.ktx',
-            'threejs-journey-3.ktx',
-            'threejs-journey-4.ktx',
-            'threejs-journey-5.ktx',
-        ]
-    },
-    // {
-    //     title: 'Chartogne Taillet',
-    //     titleSmall: [ 'Chartogne', 'Taillet' ],
-    //     url: 'https://chartogne-taillet.com',
-    //     attributes:
-    //     {
-    //         at: 'Immersive Garden',
-    //         role: 'WebGL developer',
-    //         with: 'Rémi Tran'
-    //     },
-    //     distinctions: [ 'awwwards', 'cssda', 'fwa' ], // 'awwwards', 'fwa', 'cssda'
-    //     images:
-    //     [
-    //         'chartogne-taillet-1.ktx',
-    //         'chartogne-taillet-2.ktx',
-    //         'chartogne-taillet-3.ktx',
-    //     ]
-    // },
-    {
-        title: 'Bonhomme | 10 ans',
-        titleSmall: [ 'Bonhomme', '10 ans' ],
-        url: 'https://anniversary.bonhommeparis.com',
-        attributes:
-        {
-            role: 'WebGL developer',
-            with: 'Bonhomme Paris'
-        },
-        distinctions: [ 'awwwards', 'fwa' ],
-        images:
-        [
-            'bonhomme-10-ans-1.ktx',
-            'bonhomme-10-ans-2.ktx',
-            'bonhomme-10-ans-3.ktx',
-        ]
-    },
-    {
-        title: 'Madbox',
-        titleSmall: [ 'Madbox' ],
-        url: 'https://madbox.io',
-        attributes:
-        {
-            role: 'WebGL developer',
-            at: 'Hervé Studio',
-            with: 'Lei Xing'
-        },
-        distinctions: [ 'awwwards' ],
-        images:
-        [
-            'madbox-1.ktx',
-            'madbox-2.ktx',
-            'madbox-3.ktx',
-        ]
-    },
-    {
-        title: 'Luni',
-        titleSmall: [ 'Luni' ],
-        url: 'https://www.luni.app',
-        attributes:
-        {
-            role: 'WebGL developer',
-            at: 'Hervé Studio',
-            with: 'Loïc Belaidremesal'
-        },
-        distinctions: [ 'awwwards', 'fwa' ],
-        images:
-        [
-            'luni-1.ktx',
-            'luni-2.ktx',
-            'luni-3.ktx',
-            'luni-4.ktx',
-        ]
-    },
-    {
-        title: 'Scout',
-        titleSmall: [ 'Scout' ],
-        url: 'https://scout-omega.vercel.app',
-        attributes:
-        {
-            role: 'WebGL developer',
-            at: 'Hervé Studio'
+            role: ['Presenter', 'Builder'],
+            at: 'Bharat Mandapam, New Delhi',
+            with: ['Pogamalla Rohith', 'Suhani Naik']
         },
         distinctions: [  ],
         images:
         [
-            'scout-1.ktx',
-            'scout-2.ktx',
-            'scout-3.ktx',
+            'udyog-setu-1.png',
+            'udyog-setu-2.png',
+            'udyog-setu-3.png',
         ]
     },
     {
-        title: 'Prior Holdings',
-        titleSmall: [ 'Prio', 'Holdings' ],
-        url: 'https://prior.co.jp/discover/en',
+        title: 'Project Tejas-Vayu',
+        titleSmall: ['Project', 'Tejas-Vayu'],
+        url: 'https://project-tejas-vayu.vercel.app',
         attributes:
         {
-            role: [ 'Front developer', 'WebGL developer' ],
-            at: 'Immersive Garden'
+            role: ['Builder'],
+            at: 'IIT Bhubaneswar Awardee'
         },
-        distinctions: [ 'awwwards', 'cssda', 'fwa' ],
+        distinctions: [  ],
         images:
         [
-            'prior-1.ktx',
-            'prior-2.ktx',
-            'prior-3.ktx',
+            'tejas-vayu-1.png',
+            'tejas-vayu-2.png',
+            'tejas-vayu-3.png',
         ]
     },
     {
-        title: 'Orano',
-        titleSmall:  'Orano',
-        url: 'https://www.orano.group/experience/innovation/en',
+        title: 'Awsar Setu V2',
+        titleSmall: ['Awsar', 'Setu V2'],
+        url: 'https://awsar-setu-v2.vercel.app',
         attributes:
         {
-            role: [ 'Front developer', 'WebGL developer' ],
-            at: 'Immersive Garden'
+            role: ['Builder'],
+            at: 'Beura Labs'
         },
-        distinctions: [ 'awwwards', 'cssda', 'fwa' ],
+        distinctions: [  ],
         images:
         [
-            'orano-1.ktx',
-            'orano-2.ktx',
-            'orano-3.ktx',
+            'awsar-setu-1.png',
+            'awsar-setu-2.png',
+            'awsar-setu-3.png',
         ]
     },
     {
-        title: 'Citrix / Redbull',
-        titleSmall: ['Citrix', 'Redbull'],
-        url: 'https://thenewmobileworkforce.imm-g-prod.com',
+        title: 'SatyaAI',
+        titleSmall: ['SatyaAI'],
+        url: 'https://satyaai-five.vercel.app',
         attributes:
         {
-            role: [ 'WebGL developer' ],
-            at: 'Immersive Garden',
-            with: [ 'Damien Doussaud', 'Quentin Leclercq' ]
+            role: ['Builder'],
+            at: 'Beura Labs'
         },
-        distinctions: [ 'awwwards', 'cssda', 'fwa' ],
+        distinctions: [  ],
         images:
         [
-            'citrix-redbull-1.ktx',
-            'citrix-redbull-2.ktx',
-            'citrix-redbull-3.ktx',
+            'satyaai-1.png',
+            'satyaai-2.png',
+            'satyaai-3.png',
         ]
-    }
+    },
+    {
+        title: 'GranthSetu',
+        titleSmall: ['GranthSetu'],
+        url: 'https://granthsetu.vercel.app',
+        attributes:
+        {
+            role: ['Builder'],
+            at: 'Beura Labs'
+        },
+        distinctions: [  ],
+        images:
+        [
+            'granthsetu-1.png',
+            'granthsetu-2.png',
+            'granthsetu-3.png',
+        ]
+    },
+    {
+        title: 'Ghati-Drive',
+        titleSmall: ['Ghati', 'Drive'],
+        url: 'https://ghatline.vercel.app',
+        attributes:
+        {
+            role: ['Builder'],
+            at: 'Beura Labs'
+        },
+        distinctions: [  ],
+        images:
+        [
+            'ghati-drive-1.png',
+            'ghati-drive-2.png',
+            'ghati-drive-3.png',
+        ]
+    },
+    {
+        title: 'Ramayana: The Dawn',
+        titleSmall: ['Ramayana', 'The Dawn'],
+        url: 'https://ramayana-the-dawn.vercel.app',
+        attributes:
+        {
+            role: ['Builder'],
+            at: 'Beura Labs'
+        },
+        distinctions: [  ],
+        images:
+        [
+            'ramayana-1.png',
+            'ramayana-2.png',
+            'ramayana-3.png',
+        ]
+    },
+    {
+        title: 'Escape Shaft',
+        titleSmall: ['Escape', 'Shaft'],
+        url: 'https://escape-shaft.vercel.app',
+        attributes:
+        {
+            role: ['Builder'],
+            at: 'Beura Labs'
+        },
+        distinctions: [  ],
+        images:
+        [
+            'escape-shaft-1.png',
+            'escape-shaft-2.png',
+            'escape-shaft-3.png',
+        ]
+    },
 ]

@@ -1,10 +1,10 @@
 export default [
-    { name: 'X', url: 'https://x.com/bruno_simon', align: 'right' },
-    { name: 'Bluesky', url: 'https://bsky.app/profile/bruno-simon.bsky.social', align: 'right' },
-    { name: 'Youtube', url: 'https://www.youtube.com/@BrunoSimon', align: 'right' },
-    { name: 'Mail', url: 'mailto:simon.bruno.77@gmail.com', align: 'right' },
-    { name: 'Twitch', url: 'https://www.twitch.tv/bruno_simon_dev', align: 'right' },
-    { name: 'GitHub', url: 'https://github.com/brunosimon', align: 'right' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/simonbruno77/', align: 'left' },
-    { name: 'Discord', modal: 'discord', align: 'left' },
+    { name: 'GitHub', url: 'https://github.com/SatyajitBeura2468', align: 'right' },
+    { name: 'Instagram', url: 'https://www.instagram.com/satyajitbeura2468/', align: 'right' },
+    { name: 'ORCID', url: 'https://orcid.org/0009-0006-4471-2845', align: 'right' },
+    { name: 'Youtube', url: 'https://www.youtube.com/@satyajitbeura_00', align: 'right' },
+    { name: 'Medium', url: 'https://medium.com/@satyajitbeura', align: 'right' },
+    { name: 'X', url: 'https://x.com/_satyajitbeura_', align: 'right' },
+    { name: 'Blog', url: 'https://satyajitbeura.blogspot.com/', align: 'left' },
+    { name: 'Collaborate', modal: 'collaborate', align: 'left' },
 ]

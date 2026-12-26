@@ -1,5 +1,5 @@
 {
-  "name": "bruno-simon-folio-2025",
+  "name": "satyajit-beura",
   "version": "0.0.0",
   "main": "index.js",
   "type": "module",
@@ -10,8 +10,8 @@
     "compress": "node scripts/compress.js static/"
   },
   "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
+  "description": "Satyajit Beura's Portfolio",
   "dependencies": {
     "@dimforge/rapier3d": "^0.19.3",
     "@gltf-transform/cli": "^4.1.0",

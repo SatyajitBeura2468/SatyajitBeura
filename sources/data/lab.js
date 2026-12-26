@@ -1,80 +1,80 @@
 export default [
     {
-        title: 'Black Hole',
-        url: 'https://awwwards-2022-workshop.vercel.app',
-        image: 'black-hole.ktx',
-        imageMini: 'black-hole-mini.ktx'
+        title: 'BlackHole',
+        url: 'https://blackhole-pocket.vercel.app',
+        image: 'blackhole.png',
+        imageMini: 'blackhole-mini.png'
     },
     {
-        title: 'Infinite World',
-        url: 'https://infinite-world.vercel.app',
-        image: 'infinite-world.ktx',
-        imageMini: 'infinite-world-mini.ktx'
+        title: 'MIMIC-2D',
+        url: 'https://mimic-2d.vercel.app',
+        image: 'mimic-2d.png',
+        imageMini: 'mimic-2d-mini.png'
     },
     {
-        title: 'My Room in 3D',
-        url: 'https://my-room-in-3d.vercel.app',
-        image: 'my-room-in-3d.ktx',
-        imageMini: 'my-room-in-3d-mini.ktx',
+        title: 'Pounce O\'Clock',
+        url: 'https://pounce-o-clock.vercel.app',
+        image: 'pounce-o-clock.png',
+        imageMini: 'pounce-o-clock-mini.png'
     },
     {
-        title: 'Particles System',
-        url: 'https://three-js-tsl-particles-system.vercel.app',
-        image: 'particles-system.ktx',
-        imageMini: 'particles-system-mini.ktx'
+        title: 'What Did I Catch',
+        url: 'https://what-did-i-catch.vercel.app',
+        image: 'what-did-i-catch.png',
+        imageMini: 'what-did-i-catch-mini.png'
     },
     {
-        title: 'Stylized Low Poly',
-        url: 'https://stylized-low-poly.vercel.app',
-        image: 'stylized-low-poly.ktx',
-        imageMini: 'stylized-low-poly-mini.ktx'
+        title: 'SplitSnap',
+        url: 'https://splitsnap-ten.vercel.app',
+        image: 'splitsnap.png',
+        imageMini: 'splitsnap-mini.png'
     },
     {
-        title: 'Holographic terrain',
-        url: 'https://experiment-holographic-terrain.vercel.app',
-        image: 'holographic-terrain.ktx',
-        imageMini: 'holographic-terrain-mini.ktx'
+        title: 'Blackhole Delivery',
+        url: 'https://blackhole-delivery.vercel.app',
+        image: 'blackhole-delivery.png',
+        imageMini: 'blackhole-delivery-mini.png'
     },
     {
-        title: 'Woodkid Volcano Robot',
-        url: 'https://experiment-woodkid-volcano-robot.vercel.app',
-        image: 'woodkid-volcano-robot.ktx',
-        imageMini: 'woodkid-volcano-robot-mini.ktx'
+        title: 'GravityGone',
+        url: 'https://gravity-gone.vercel.app',
+        image: 'gravitygone.png',
+        imageMini: 'gravitygone-mini.png'
     },
     {
-        title: 'Bounce Friday',
-        url: 'https://threejs-journey.com/apps/bounce-friday/',
-        image: 'bounce-friday.ktx',
-        imageMini: 'bounce-friday-mini.ktx'
+        title: 'TejasVayu Experience',
+        url: 'https://github.com/SatyajitBeura2468/tejasvayu-experience',
+        image: 'tejasvayu-experience.png',
+        imageMini: 'tejasvayu-experience-mini.png'
     },
     {
-        title: 'VFX flames',
-        url: 'https://threejs.org/examples/webgpu_tsl_vfx_flames.html',
-        image: 'vfx-flames.ktx',
-        imageMini: 'vfx-flames-mini.ktx'
+        title: 'Bernoulli Simulation',
+        url: 'https://github.com/SatyajitBeura2468/bernoulli-simulation',
+        image: 'bernoulli.png',
+        imageMini: 'bernoulli-mini.png'
     },
     {
-        title: 'VFX tornado',
-        url: 'https://threejs.org/examples/webgpu_tsl_vfx_tornado.html',
-        image: 'vfx-tornado.ktx',
-        imageMini: 'vfx-tornado-mini.ktx'
+        title: 'Algorithmic Convergent Evolution',
+        url: 'https://algorithmic-convergent-evolution.vercel.app',
+        image: 'ace.png',
+        imageMini: 'ace-mini.png'
     },
     {
-        title: 'DOOM Portal',
-        url: 'https://doom-portal-in-webgl.vercel.app',
-        image: 'doom-portal.ktx',
-        imageMini: 'doom-portal-mini.ktx'
+        title: 'Dimensional Memory Encoding',
+        url: 'https://dimensional-memory-encoding.vercel.app',
+        image: 'dme.png',
+        imageMini: 'dme-mini.png'
     },
     {
-        title: 'Organic Sphere',
-        url: 'https://organic-sphere.vercel.app',
-        image: 'organic-sphere.ktx',
-        imageMini: 'organic-sphere-mini.ktx'
+        title: 'Himlands',
+        url: 'https://himlands-roan.vercel.app',
+        image: 'himlands.png',
+        imageMini: 'himlands-mini.png'
     },
     {
-        title: 'Attractors',
-        url: 'https://threejs.org/examples/webgpu_tsl_compute_attractors_particles.html',
-        image: 'attractors.ktx',
-        imageMini: 'attractors-mini.ktx'
-    }
+        title: 'Trustmode V2',
+        url: 'https://trustmode-v2.vercel.app',
+        image: 'trustmode.png',
+        imageMini: 'trustmode-mini.png'
+    },
 ]

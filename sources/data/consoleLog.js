@@ -1,35 +1,22 @@
 import * as THREE from 'three/webgpu'
 
 const text = `
-██████╗ ██████╗ ██╗   ██╗███╗   ██╗ ██████╗ ██╗███████╗                   
-██╔══██╗██╔══██╗██║   ██║████╗  ██║██╔═══██╗╚═╝██╔════╝                   
-██████╔╝██████╔╝██║   ██║██╔██╗ ██║██║   ██║   ███████╗                   
-██╔══██╗██╔══██╗██║   ██║██║╚██╗██║██║   ██║   ╚════██║                   
-██████╔╝██║  ██║╚██████╔╝██║ ╚████║╚██████╔╝   ███████║                   
-╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝    ╚══════╝                   
-                                                                       
-██████╗  ██████╗ ██████╗ ████████╗███████╗ ██████╗ ██╗     ██╗ ██████╗ 
-██╔══██╗██╔═══██╗██╔══██╗╚══██╔══╝██╔════╝██╔═══██╗██║     ██║██╔═══██╗
-██████╔╝██║   ██║██████╔╝   ██║   █████╗  ██║   ██║██║     ██║██║   ██║
-██╔═══╝ ██║   ██║██╔══██╗   ██║   ██╔══╝  ██║   ██║██║     ██║██║   ██║
-██║     ╚██████╔╝██║  ██║   ██║   ██║     ╚██████╔╝███████╗██║╚██████╔╝
-╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝      ╚═════╝ ╚══════╝╚═╝ ╚═════╝ 
+SATYAJIT BEURA
+From Bhawanipatna to the Cosmos
 
 ╔═ Intro ═══════════════╗
-║ Thank you for visiting my portfolio, you sneaky developer!
-║ If you are curious about the stack and how I built this project, here’s everything you need to know.
+║ Welcome to Beura Residency, you sneaky developer!
+║ Student researcher from Odisha exploring AI, Biology and Space Science.
 ╚═══════════════════════╝
 
 ╔═ Socials ═══════════════╗
-║ Mail           ⇒ simon.bruno.77@gmail.com
-║ X              ⇒ https://x.com/bruno_simon
-║ BlueSKy        ⇒ https://bsky.app/profile/bruno-simon.bsky.social
-║ Discord public ⇒ https://discord.com/channels/769928116701233152/1445064878384480288
-║ Discord PM     ⇒ https://discord.com/users/202907325722263553
-║ Youtube        ⇒ https://www.youtube.com/@BrunoSimon
-║ Twitch         ⇒ https://www.twitch.tv/bruno_simon_dev
-║ GitHub         ⇒ https://github.com/brunosimon
-║ LinkedIn       ⇒ https://www.linkedin.com/in/simonbruno77/
+║ GitHub    ⇒ https://github.com/SatyajitBeura2468
+║ Instagram ⇒ https://www.instagram.com/satyajitbeura2468/
+║ ORCID     ⇒ https://orcid.org/0009-0006-4471-2845
+║ Youtube   ⇒ https://www.youtube.com/@satyajitbeura_00
+║ Medium    ⇒ https://medium.com/@satyajitbeura
+║ X         ⇒ https://x.com/_satyajitbeura_
+║ Blog      ⇒ https://satyajitbeura.blogspot.com/
 ╚═══════════════════════╝
 
 ╔═ Debug ═══════════════╗
@@ -37,46 +24,33 @@ const text = `
 ║ Press [V] to toggle the free camera.
 ╚═══════════════════════╝
 
-╔═ Three.js ════════════╗
-║ Three.js is the library I’m using to render this 3D world (release: ${THREE.REVISION})
-║ https://threejs.org/
-║ It was created by mr.doob (https://x.com/mrdoob, https://github.com/mrdoob),
-║ followed by hundreds of awesome developers,
-║ one of which being Sunag (https://x.com/sea3dformat, https://github.com/sunag) who added TSL,
-║ enabling the use of both WebGL and WebGPU, making this portfolio possible.
+╔═ Beura Labs ════════════╗
+║ AI, Biology and Space Science, built from Bhawanipatna.
+║ Tryin' To Do Better*
 ╚═══════════════════════╝
 
-╔═ Three.js Journey ════╗
-║ If you want to learn Three.js, I got you covered with this huge course.
-║ https://threejs-journey.com/
-║ It contains everything you need to start building awesome stuff with Three.js (and much more).
+╔═ Field Notes ═════════════╗
+║ Earlier work and details live in the Field Notes archive.
+║ https://satyajitbeura2468.github.io/
 ╚═══════════════════════╝
 
-╔═ Devlogs ═════════════╗
-║ I’ve been making devlogs since the very start of this portfolio
-║ and you can find them all on my Youtube channel.
-║ https://www.youtube.com/@BrunoSimon
-╚═══════════════════════╝
-
-╔═ Source code ═════════╗
-║ The code is available on GitHub under MIT license. Even the Blender files are there, so have fun!
-║ https://github.com/brunosimon/folio-2025
-║ For security reasons, I’m not sharing the server code, but the portfolio works without it.
+╔═ Educational Background ═════════╗
+║ Junagarh English School, Junagarh, Nursery to Class 3
+║ MKM Centre of Education, Baladiamal, Kalahandi, Class 4
+║ Vikash Group of Institutions, Bhawanipatna, Class 5
+║ Odisha Adarsha Vidyalaya, Musiguda, Bhawanipatna, Class 6 to 12
 ╚═══════════════════════╝
 
 ╔═ Musics ══════════════╗
-║ The music you hear was made especially for this portfolio by the awesome Kounine (Linktree).
+║ Music by Kounine, CC0 license.
 ║ https://linktr.ee/Kounine
-║ They are now under CC0 license, meaning you can do whatever you want with them!
-║ Download them here.
-║ https://github.com/brunosimon/folio-2025/tree/main/static/sounds/musics
 ╚═══════════════════════╝
 
 ╔═ Some more links ═════╗
 ║ Rapier (Physics library)  ⇒ https://rapier.rs/
-║ Howler.js (Audio library) ⇒ https://howlerjs.com/
+║ Howler.js (Audio library) ⇒ https://howlerjs.com
 ║ Amatic SC (Fonts)         ⇒ https://fonts.google.com/specimen/Amatic+SC
-║ Nunito (Fonts).           ⇒ https://fonts.google.com/specimen/Nunito?query=Nunito
+║ Nunito (Fonts)            ⇒ https://fonts.google.com/specimen/Nunito?query=Nunito
 ╚═══════════════════════╝
 `
 let finalText = ''

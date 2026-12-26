@@ -144,7 +144,7 @@ export class BlackFriday
         this.fragments.fragmentElements = this.fragments.containerElement.querySelectorAll('.fragment')
         this.fragments.closest = null
 
-        this.fragments.code = 'bf2024'
+        this.fragments.code = 'cosmos'
         this.fragments.list = [
             { position: this.game.resources.fragments.scene.children[0].position, character: this.fragments.code[0] },
             { position: this.game.resources.fragments.scene.children[1].position, character: this.fragments.code[1] },

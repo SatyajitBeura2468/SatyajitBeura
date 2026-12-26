@@ -18,14 +18,14 @@ export default
     ],
     [
         'projects',
-        'But can you fix the wifi?',
+        'Now fix the wifi, engineer sahab',
         'Check every project in the <strong>projects</strong> area.',
         projectsData.length,
         true // Unique
     ],
     [
         'lab',
-        'I\'m a bit of a scientist myself',
+        'I\'m a bit of a scientist myself. Curiosity level: dangerous.',
         'Check every project in the <strong>lab</strong> area.',
         labData.length,
         true // Unique
@@ -93,7 +93,7 @@ export default
     [
         'honk',
         'Honk',
-        'Honk me like one of your french driver.',
+        'Horn OK Please.',
         10
     ],
     [

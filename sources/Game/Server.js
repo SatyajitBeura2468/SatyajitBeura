@@ -1,4 +1,3 @@
-import msgpack from 'msgpack-lite'
 import { v4 as uuidv4 } from 'uuid'
 import { Events } from './Events.js'
 import { Game } from './Game.js'
@@ -10,11 +9,11 @@ export class Server
         this.game = Game.getInstance()
 
         // Unique session ID
-        this.uuid = localStorage.getItem('uuid')
+        this.uuid = localStorage.getItem('satyasomUuid')
         if(!this.uuid)
         {
             this.uuid = uuidv4()
-            localStorage.setItem('uuid', this.uuid)
+            localStorage.setItem('satyasomUuid', this.uuid)
         }
 
         this.connected = false
@@ -25,86 +24,45 @@ export class Server
 
     start()
     {
-        if(import.meta.env.VITE_SERVER_URL)
+        this.url = import.meta.env.VITE_SERVER_URL || 'https://satyajitbeura.vercel.app/api/state'
+        this.connect()
+        setInterval(() =>
         {
-            // First connect attempt
             this.connect()
-            
-            // Try connect
-            setInterval(() =>
+        }, 5000)
+    }
+
+    async connect()
+    {
+        try
+        {
+            const response = await fetch(this.url)
+            if(!response.ok)
+                throw new Error('Server unavailable')
+            const data = await response.json()
+            if(!this.connected)
             {
-                if(!this.connected)
-                    this.connect()
-            }, 2000)
+                this.connected = true
+                document.documentElement.classList.remove('is-server-offline')
+                document.documentElement.classList.add('is-server-online')
+                this.events.trigger('connected')
+            }
+            this.onReceive(data)
+        }
+        catch(error)
+        {
+            if(this.connected)
+            {
+                this.connected = false
+                document.documentElement.classList.add('is-server-offline')
+                document.documentElement.classList.remove('is-server-online')
+                this.events.trigger('disconnected')
+            }
         }
     }
 
-    connect()
+    onReceive(data)
     {
-        this.socket = new WebSocket(import.meta.env.VITE_SERVER_URL)
-        this.socket.binaryType = 'arraybuffer'
-
-        this.socket.addEventListener('open', () =>
-        {
-            this.connected = true
-            document.documentElement.classList.remove('is-server-offline')
-            document.documentElement.classList.add('is-server-online')
-            this.events.trigger('connected')
-
-            // On message
-            this.socket.addEventListener('message', (message) =>
-            {
-                this.onReceive(message)
-            })
-
-            // Notification (only if been running for a while)
-            if(this.game.ticker.elapsed > 10)
-            {
-                const html = /* html */`
-                    <div class="top">
-                        <div class="title">Server connected</div>
-                    </div>
-                `
-
-                this.game.notifications.show(
-                    html,
-                    'server-connected',
-                    8,
-                    null,
-                    'server-connected'
-                )
-            }
-
-            // On close
-            this.socket.addEventListener('close', () =>
-            {
-                document.documentElement.classList.add('is-server-offline')
-                document.documentElement.classList.remove('is-server-online')
-                this.connected = false
-
-                // Notification
-                const html = /* html */`
-                    <div class="top">
-                        <div class="title">Server disconnected</div>
-                    </div>
-                `
-
-                this.game.notifications.show(
-                    html,
-                    'server-disconnected',
-                    8,
-                    null,
-                    'server-disconnected'
-                )
-                
-                this.events.trigger('disconnected')
-            })
-        })
-    }
-
-    onReceive(message)
-    {
-        const data = this.decode(message.data)
     
     
         if(this.initData === null)
@@ -113,21 +71,20 @@ export class Server
         this.events.trigger('message', [ data ])
     }
 
-    send(message)
+    async send(message)
     {
         if(!this.connected)
             return false
-
-        this.socket.send(this.encode({ uuid: this.uuid, ...message }))
-    }
-
-    decode(data)
-    {
-        return msgpack.decode(new Uint8Array(data))
-    }
-
-    encode(data)
-    {
-        return msgpack.encode(data)
+        try
+        {
+            const response = await fetch(this.url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ uuid: this.uuid, ...message })
+            })
+            if(response.ok)
+                this.onReceive(await response.json())
+        }
+        catch(error) {}
     }
 }

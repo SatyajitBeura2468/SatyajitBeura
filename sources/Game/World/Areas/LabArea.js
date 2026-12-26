@@ -465,7 +465,7 @@ export class LabArea extends Area
                 resource = {}
                 resource.loaded = false
 
-                const loader = this.game.resourcesLoader.getLoader('textureKtx')
+                const loader = this.game.resourcesLoader.getLoader('texture')
 
                 loader.load(
                     path,
@@ -838,7 +838,7 @@ export class LabArea extends Area
                         if(mini.startedLoading)
                             return
 
-                        const loader = this.game.resourcesLoader.getLoader('textureKtx')
+                        const loader = this.game.resourcesLoader.getLoader('texture')
 
                         loader.load(
                             `lab/images/${project.imageMini}`,
