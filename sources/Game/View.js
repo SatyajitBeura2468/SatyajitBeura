@@ -27,7 +27,7 @@ export class View
         this.position = new THREE.Vector3()
         this.delta = new THREE.Vector3()
         this.idealRatio = idealRatio
-        this.ratioOverflow = Math.max(1, this.idealRatio / this.game.viewport.ratio) - 1
+        this.ratioOverflow = this.getRatioOverflow()
 
         if(this.game.debug.active)
         {
@@ -95,6 +95,25 @@ export class View
                 }
             })
         }
+    }
+
+    // Portrait phones: the desktop ratio compensation pushed the camera
+    // far away while the narrow vertical FOV left the world tiny in a void.
+    // Cap the pull-back and widen FOV only when aspect < 1, so landscape
+    // and desktop keep the exact original framing.
+    getRatioOverflow()
+    {
+        const overflow = Math.max(1, this.idealRatio / this.game.viewport.ratio) - 1
+        return this.game.viewport.ratio < 1 ? Math.min(overflow, 0.25) : overflow
+    }
+
+    getFov()
+    {
+        const ratio = this.game.viewport.ratio
+        if(ratio >= 1)
+            return 25
+        // 25deg at square, widening smoothly to about 38deg on tall phones
+        return Math.min(38, 25 + 24 * (1 - ratio))
     }
 
     toggleMode()
@@ -332,7 +351,7 @@ export class View
     setSpherical()
     {
         this.spherical = {}
-        this.spherical.phi = Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27)
+        this.spherical.phi = this.game.viewport.ratio < 1 ? Math.PI * 0.34 : Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27)
         this.spherical.theta = Math.PI * 0.25
 
         this.spherical.radius = {}
@@ -391,7 +410,7 @@ export class View
 
     setCameras()
     {
-        this.camera = new THREE.PerspectiveCamera(25, this.game.viewport.ratio, 0.1, 200)
+        this.camera = new THREE.PerspectiveCamera(this.getFov(), this.game.viewport.ratio, 0.1, 200)
         this.camera.position.setFromSphericalCoords(this.spherical.radius.current, this.spherical.phi, this.spherical.theta)
 
         this.defaultCamera = this.camera.clone()
@@ -564,16 +583,27 @@ export class View
 
     resize()
     {
-        this.ratioOverflow = Math.max(1, this.idealRatio / this.game.viewport.ratio) - 1
+        this.ratioOverflow = this.getRatioOverflow()
+
+        const fov = this.getFov()
+        // Slightly lower, less top-down angle in portrait only
+        this.spherical.phi = this.game.viewport.ratio < 1
+            ? Math.PI * 0.34
+            : Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27)
 
         this.camera.aspect = this.game.viewport.width / this.game.viewport.height
+        this.camera.fov = fov
         this.camera.updateProjectionMatrix()
 
         this.defaultCamera.aspect = this.game.viewport.width / this.game.viewport.height
+        this.defaultCamera.fov = fov
         this.defaultCamera.updateProjectionMatrix()
 
         this.freeCamera.aspect = this.game.viewport.width / this.game.viewport.height
+        this.freeCamera.fov = fov
         this.freeCamera.updateProjectionMatrix()
+
+        this.optimalArea.needsUpdate = true
     }
 
     throttleResize()

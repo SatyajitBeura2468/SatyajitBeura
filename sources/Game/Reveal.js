@@ -108,8 +108,21 @@ export class Reveal
                     {
                         this.updateStep(1)
                         this.game.inputs.events.off('introStart', inputCallback)
+                        this.game.inputs.events.off('introTouch', touchCallback)
                         this.game.rayCursor.removeIntersect(intersect)
                     }
+
+                    // Touch: tap anywhere to start, the small intro circle
+                    // is an easy miss on a phone. Mouse path unchanged.
+                    const touchCallback = (action) =>
+                    {
+                        if(action.trigger === 'start' && this.game.inputs.pointer.mode === 2)
+                            next()
+                    }
+                    this.game.inputs.addActions([
+                        { name: 'introTouch', categories: [ 'intro' ], keys: [ 'Pointer.any' ] },
+                    ])
+                    this.game.inputs.events.on('introTouch', touchCallback)
 
                     // Input callback
                     const inputCallback = () =>
