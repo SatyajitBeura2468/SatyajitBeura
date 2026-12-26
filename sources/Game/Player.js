@@ -602,6 +602,13 @@ export class Player
     {
         // Position
         this.position.copy(this.game.physicalVehicle.position)
+
+        // Mobile safety: if vehicle falls through world on slow phone physics, respawn instead of void
+        if(this.game.quality.level === 1 && this.position.y < -8 && !this._fallRespawning)
+        {
+            this._fallRespawning = true
+            this.respawn(null, () => { this._fallRespawning = false })
+        }
         this.position2 = new THREE.Vector2(this.position.x, this.position.z)
         
         // View > Focus point

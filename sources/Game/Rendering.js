@@ -40,7 +40,7 @@ export class Rendering
         this.renderer = new THREE.WebGPURenderer({
             canvas: this.game.canvasElement,
             powerPreference: 'high-performance',
-            forceWebGL: false,
+            forceWebGL: this.game.quality.level === 1, // Mobile GPUs (Mali etc): WebGPU TSL path can drop terrain/default materials, WebGL2 is safe. Desktop unchanged.
             antialias: this.game.viewport.pixelRatio < 2
         })
         this.renderer.setSize(this.game.viewport.width, this.game.viewport.height)
@@ -95,7 +95,7 @@ export class Rendering
             }
             else if(level === 1)
             {
-                this.postProcessing.outputNode = scenePassColor.add(this.bloomPass)
+                this.postProcessing.outputNode = scenePassColor // Mobile: no bloom pass, avoids washout/perf on phone GPUs
             }
 
             this.postProcessing.needsUpdate = true

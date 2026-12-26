@@ -351,7 +351,7 @@ export class View
     setSpherical()
     {
         this.spherical = {}
-        this.spherical.phi = this.game.viewport.ratio < 1 ? Math.PI * 0.34 : Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27)
+        this.spherical.phi = Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27) // original higher mobile angle; lower angle put camera under terrain
         this.spherical.theta = Math.PI * 0.25
 
         this.spherical.radius = {}
@@ -587,9 +587,7 @@ export class View
 
         const fov = this.getFov()
         // Slightly lower, less top-down angle in portrait only
-        this.spherical.phi = this.game.viewport.ratio < 1
-            ? Math.PI * 0.34
-            : Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27)
+        this.spherical.phi = Math.PI * (this.game.quality.level === 0 ? 0.31 : 0.27)
 
         this.camera.aspect = this.game.viewport.width / this.game.viewport.height
         this.camera.fov = fov

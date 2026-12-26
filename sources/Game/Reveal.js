@@ -170,7 +170,7 @@ export class Reveal
                 this.distance,
                 {
                     value: 30,
-                    ease: 'back.in(1.3)',
+                    ease: 'power2.inOut', // back.in drove distance negative, discarding whole world on slow phones
                     duration: 2 / speedMultiplier,
                     overwrite: true,
                     onComplete: () =>
@@ -206,6 +206,16 @@ export class Reveal
                     }
                 }
             )
+
+            // Safety: slow phones can stall gsap/rAF and leave world discarded
+            setTimeout(() =>
+            {
+                if(this.step === 1)
+                {
+                    this.distance.value = 99999
+                    this.updateStep(2)
+                }
+            }, 4000)
 
             // Cherry trees
             if(this.game.world.cherryTrees)
