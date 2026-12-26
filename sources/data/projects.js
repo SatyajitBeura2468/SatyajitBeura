@@ -6,7 +6,7 @@ export default [
         attributes:
         {
             role: ['Presenter', 'Builder'],
-            at: 'Bharat Mandapam, New Delhi',
+            at: 'National Finalist, Top Five in Odisha, Bharat Mandapam, New Delhi',
             with: ['Pogamalla Rohith', 'Suhani Naik']
         },
         distinctions: [  ],

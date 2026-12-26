@@ -27,6 +27,7 @@ export class SocialArea extends Area
         this.setFans()
         this.setOnlyFans()
         this.setStatue()
+        this.setLabels()
         // this.setFWA()
         this.setAchievement()
     }
@@ -200,6 +201,44 @@ export class SocialArea extends Area
         this.statue = {}
         this.statue.body = this.references.items.get('statue')[0].userData.object.physical.body
         this.statue.down = false
+    }
+
+    setLabels()
+    {
+        // Hide physical icons for platforms that are not part of our social signs
+        const hidden = [ 'bluesky', 'discord', 'linkedIn', 'twitch', 'mail' ]
+        for(const child of this.model.children)
+        {
+            if(hidden.includes(child.name))
+                child.visible = false
+        }
+
+        const statue = this.references.items.get('statue')[0]
+        this.game.interactivePoints.create(
+            statue.position.clone().add(new THREE.Vector3(0, 1.2, 0)),
+            'Satyajit Beura, Tryin\' To Do Better*',
+            InteractivePoints.ALIGN_RIGHT,
+            InteractivePoints.STATE_CONCEALED,
+            () => {},
+            () => { this.game.inputs.interactiveButtons.addItems(['interact']) },
+            () => { this.game.inputs.interactiveButtons.removeItems(['interact']) },
+            () => { this.game.inputs.interactiveButtons.removeItems(['interact']) }
+        )
+
+        const puffie = this.model.children.find(child => child.name === 'sudo')
+        if(puffie)
+        {
+            this.game.interactivePoints.create(
+                puffie.position.clone().add(new THREE.Vector3(0, 1, 0)),
+                'Puffie',
+                InteractivePoints.ALIGN_RIGHT,
+                InteractivePoints.STATE_CONCEALED,
+                () => {},
+                () => { this.game.inputs.interactiveButtons.addItems(['interact']) },
+                () => { this.game.inputs.interactiveButtons.removeItems(['interact']) },
+                () => { this.game.inputs.interactiveButtons.removeItems(['interact']) }
+            )
+        }
     }
 
     setFWA()

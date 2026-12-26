@@ -5,6 +5,7 @@ import { InteractivePoints } from '../../InteractivePoints.js'
 import { Area } from './Area.js'
 import gsap from 'gsap'
 import { MeshDefaultMaterial } from '../../Materials/MeshDefaultMaterial.js'
+import letterShapes from '../../../data/letterShapes.js'
 
 export class LandingArea extends Area
 {
@@ -23,7 +24,97 @@ export class LandingArea extends Area
 
     setLetters()
     {
-        const references = this.references.items.get('letters')
+        const references = [ ...this.references.items.get('letters') ]
+        // Reading order runs from the last reference to the first
+        references.reverse()
+
+        const text = 'SATYAJIT BEURA'
+        const height = 1.45
+        const depth = 0.44
+        const makeGeometry = (character) =>
+        {
+            const data = letterShapes[character]
+            const shapes = []
+            for(const contour of data.contours)
+            {
+                const shape = new THREE.Shape()
+                for(const point of contour)
+                {
+                    const x = point[1] * height
+                    const y = point[2] * height
+                    if(point[0] === 'M')
+                        shape.moveTo(x, y)
+                    else if(point[0] === 'L')
+                        shape.lineTo(x, y)
+                    else if(point[0] === 'Q')
+                        shape.quadraticCurveTo(point[1] * height, point[2] * height, point[3] * height, point[4] * height)
+                    else if(point[0] === 'C')
+                        shape.bezierCurveTo(point[1] * height, point[2] * height, point[3] * height, point[4] * height, point[5] * height, point[6] * height)
+                }
+                shapes.push(shape)
+            }
+            const geometry = new THREE.ExtrudeGeometry(shapes, { depth: depth, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1, curveSegments: 8 })
+            geometry.translate(-data.width * height / 2, -height / 2, -depth / 2)
+            const count = geometry.attributes.position.count
+            const uvs = new Float32Array(count * 2)
+            for(let i = 0; i < count; i++)
+            {
+                uvs[i * 2] = 0.7356298
+                uvs[i * 2 + 1] = 0.5
+            }
+            geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2))
+            return geometry
+        }
+
+        const start = references[0].position.clone()
+        const end = references[references.length - 1].position.clone()
+        const direction = end.clone().sub(start).normalize()
+        const spacing = start.distanceTo(end) / (references.length - 1)
+        const rotation = references[0].quaternion.clone()
+        const material = references[0].material
+        const offset = -((text.length - references.length) / 2) * spacing
+        let slot = 0
+        for(const character of text)
+        {
+            if(character !== ' ')
+            {
+                const position = start.clone().addScaledVector(direction, offset + slot * spacing)
+                if(slot < references.length)
+                {
+                    const reference = references[slot]
+                    reference.geometry = makeGeometry(character)
+                    reference.position.copy(position)
+                    const body = reference.userData.object.physical.body
+                    body.setTranslation(position, false)
+                }
+                else
+                {
+                    const mesh = new THREE.Mesh(makeGeometry(character), material)
+                    mesh.position.copy(position)
+                    mesh.quaternion.copy(rotation)
+                    const object = this.game.objects.add(
+                        { model: mesh, updateMaterials: false },
+                        {
+                            type: 'dynamic',
+                            position: position,
+                            rotation: rotation,
+                            sleeping: true,
+                            mass: 0.2,
+                            colliders: [ { shape: 'cuboid', parameters: [ letterShapes[character].width * height / 2, height / 2, depth / 2 ] } ]
+                        }
+                    )
+                    const physical = object.physical
+                    physical.colliders[0].setActiveEvents(this.game.RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS)
+                    physical.colliders[0].setContactForceEventThreshold(5)
+                    physical.onCollision = (force, collisionPosition) =>
+                    {
+                        this.game.audio.groups.get('hitBrick').playRandomNext(force, collisionPosition)
+                    }
+                    references.push(mesh)
+                }
+            }
+            slot++
+        }
 
         for(const reference of references)
         {
