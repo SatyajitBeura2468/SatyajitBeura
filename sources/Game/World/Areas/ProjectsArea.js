@@ -485,12 +485,12 @@ export class ProjectsArea extends Area
                     path,
                     (loadedTexture) =>
                     {
+                        loadedTexture.colorSpace = THREE.SRGBColorSpace
+                        loadedTexture.flipY = false
+                        loadedTexture.magFilter = THREE.LinearFilter
+                        loadedTexture.minFilter = THREE.LinearFilter
+                        loadedTexture.generateMipmaps = false
                         resource.texture = loadedTexture
-                        resource.colorSpace = THREE.SRGBColorSpace
-                        resource.flipY = false
-                        resource.magFilter = THREE.LinearFilter
-                        resource.minFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
 
                         resource.loaded = true
                         
@@ -1047,6 +1047,10 @@ export class ProjectsArea extends Area
         this.distinctions.items.awwwards = this.distinctions.group.children.find(_child => _child.name.startsWith('awwwards'))
         this.distinctions.items.fwa = this.distinctions.group.children.find(_child => _child.name.startsWith('fwa'))
         this.distinctions.items.cssda = this.distinctions.group.children.find(_child => _child.name.startsWith('cssda'))
+        for(const name of this.distinctions.names)
+            if(this.distinctions.items[name])
+                this.distinctions.items[name].visible = false
+        this.distinctions.group.visible = false
 
         this.distinctions.positions = [
             [
@@ -1083,6 +1087,7 @@ export class ProjectsArea extends Area
                 this.distinctions.status = 'visible'
 
                 let i = 0
+                this.distinctions.group.visible = this.navigation.current.distinctions.length > 0
                 const positions = this.distinctions.positions[this.navigation.current.distinctions.length - 1]
                 for(const name of this.navigation.current.distinctions)
                 {
