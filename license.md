@@ -1,5 +1,6 @@
 MIT License
 
+Copyright (c) 2026 Satyajit Beura, for portfolio content, data, images and modifications
 Copyright (c) 2025 Bruno Simon
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
