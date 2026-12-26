@@ -1,5 +1,5 @@
 {
-  "name": "satyajit-beura",
+  "name" : "satyajit-beura",
   "version": "0.0.0",
   "main": "index.js",
   "type": "module",

@@ -1,3 +1,4 @@
+# Portfolio ignore rules.
 .DS_Store
 node_modules
 dist

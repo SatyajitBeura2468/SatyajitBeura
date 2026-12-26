@@ -1,3 +1,4 @@
+// Portfolio state endpoint.
 const store = globalThis.__satyasomState || (globalThis.__satyasomState = {
   whispers: [],
   circuitLeaderboard: [['SAT','in',45000],['PUF','in',52000]],

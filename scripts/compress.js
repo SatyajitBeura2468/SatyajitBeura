@@ -1,3 +1,4 @@
+// Asset compression helper.
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { spawn } from 'node:child_process'

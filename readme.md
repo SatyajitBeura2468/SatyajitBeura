@@ -13,3 +13,5 @@ Install dependencies and run the development server with npm. Production writing
 Music by Kounine, CC0. Fonts Amatic SC and Nunito. Physics by Rapier. Audio by Howler.js. Rendering by Three.js.
 
 License details are in license.md.
+
+Updated for the current portfolio release.

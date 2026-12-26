@@ -1,3 +1,4 @@
+// Portfolio build configuration.
 import 'dotenv/config'
 import restart from 'vite-plugin-restart'
 import wasm from 'vite-plugin-wasm'
