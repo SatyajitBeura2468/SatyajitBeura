@@ -29,8 +29,8 @@ export class LandingArea extends Area
         references.reverse()
 
         const text = 'SATYAJIT BEURA'
-        const height = 1.45
-        const depth = 0.44
+        const height = 1.12
+        const depth = 0.38
         const makeGeometry = (character) =>
         {
             const data = letterShapes[character]
@@ -69,16 +69,21 @@ export class LandingArea extends Area
         const start = references[0].position.clone()
         const end = references[references.length - 1].position.clone()
         const direction = end.clone().sub(start).normalize()
-        const spacing = start.distanceTo(end) / (references.length - 1)
         const rotation = references[0].quaternion.clone()
         const material = references[0].material
-        const offset = -((text.length - references.length) / 2) * spacing
+        // Fit the longer name inside the original letter span, clear of grass and crates
+        const gap = 0.16
+        const spaceWidth = 0.42 * height
+        const advances = [ ...text ].map(character => character === ' ' ? spaceWidth : letterShapes[character].width * height)
+        const totalWidth = advances.reduce((sum, advance) => sum + advance, 0) + gap * (text.length - 1)
+        let cursor = (start.distanceTo(end) - totalWidth) / 2
         let slot = 0
-        for(const character of text)
+        for(let index = 0; index < text.length; index++)
         {
+            const character = text[index]
             if(character !== ' ')
             {
-                const position = start.clone().addScaledVector(direction, offset + slot * spacing)
+                const position = start.clone().addScaledVector(direction, cursor + advances[index] / 2)
                 if(slot < references.length)
                 {
                     const reference = references[slot]
@@ -112,8 +117,9 @@ export class LandingArea extends Area
                     }
                     references.push(mesh)
                 }
+                slot++
             }
-            slot++
+            cursor += advances[index] + gap
         }
 
         for(const reference of references)
